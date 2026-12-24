@@ -1,0 +1,79 @@
+﻿<UserControl x:Class="Ascon.Pilot.SDK.Controls.ObjectCardView.NumeratorEditPresenter"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:tools1="clr-namespace:Ascon.Pilot.Theme.Tools;assembly=Ascon.Pilot.Theme"
+             xmlns:counters="clr-namespace:Ascon.Pilot.SDK;assembly=Ascon.Pilot.SDK"
+             xmlns:objectCardView="clr-namespace:Ascon.Pilot.SDK.Controls.ObjectCardView"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <tools1:SharedResourceDictionary Source="/Ascon.Pilot.Theme;component/Themes/sharedresources/sharedresources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <ContentControl Content="{Binding}">
+            <ContentControl.ContentTemplate>
+                <DataTemplate DataType="{x:Type objectCardView:CardControlViewModel}">
+                    <ComboBox x:Name="cbxNumeratorFormatString" 
+                          SelectedValuePath="Configuration"
+                          SelectedItem="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={objectCardView:NumeratorValueConverter}}"
+                          SelectedIndex="{Binding SelectedIndex, RelativeSource={RelativeSource AncestorType={x:Type objectCardView:NumeratorEditPresenter}}, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="{Binding Attribute.Name, StringFormat={}AUID{0}}"
+                          IsReadOnly="{Binding IsReadOnly}">
+                        <ComboBox.ItemsSource>
+                            <MultiBinding Converter="{objectCardView:NumeratorConfigurationConverter}">
+                                <Binding Path="Attribute.Configuration"/>
+                                <Binding Path="AttributeFormatParser"/>
+                            </MultiBinding>
+                        </ComboBox.ItemsSource>
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type counters:INumeratorInfo}">
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock x:Name="txbConfiguration">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{objectCardView:NumeratorFormatConverter}">
+                                                <Binding Path="Configuration"/>
+                                                <Binding Path="DataContext.Values" RelativeSource="{RelativeSource AncestorType={x:Type objectCardView:ObjectCardView}}" />
+                                                <Binding Path="DataContext.AttributeFormatParser" RelativeSource="{RelativeSource AncestorType={x:Type objectCardView:ObjectCardView}}" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock x:Name="txbDisplayName"  Text="{Binding DisplayName}" Foreground="{StaticResource ReadOnlyForeground}" />
+                                </StackPanel>
+                                <DataTemplate.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding DisplayName}" Value="{x:Static system:String.Empty}"/>
+                                            <Condition Binding="{Binding Path=(tools1:EditorProperties.ShowDropDownButton), RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}"
+                                           Value="False"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter TargetName="txbDisplayName" Property="Visibility" Value="Collapsed"/>
+                                    </MultiDataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding ItemsSource.Count, ElementName=cbxNumeratorFormatString}" Value="1">
+                            <Setter TargetName="cbxNumeratorFormatString" Property="tools1:EditorProperties.ShowDropDownButton" Value="False"/>
+                            <Setter TargetName="cbxNumeratorFormatString" Property="SelectedIndex" Value="0"/>
+                            <Setter TargetName="cbxNumeratorFormatString" Property="Foreground" Value="{StaticResource ReadOnlyForeground}"/>
+                            <Setter TargetName="cbxNumeratorFormatString" Property="IsEnabled" Value="False"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ItemsSource.Count, ElementName=cbxNumeratorFormatString}" Value="0">
+                            <Setter TargetName="cbxNumeratorFormatString" Property="tools1:EditorProperties.ShowDropDownButton" Value="False"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
+    </Grid>
+</UserControl>

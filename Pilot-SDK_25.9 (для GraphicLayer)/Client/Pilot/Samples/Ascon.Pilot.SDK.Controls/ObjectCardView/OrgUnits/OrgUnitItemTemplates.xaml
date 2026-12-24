@@ -1,0 +1,48 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:theme="clr-namespace:Ascon.Pilot.Theme;assembly=Ascon.Pilot.Theme"
+                    xmlns:objectCardView="clr-namespace:Ascon.Pilot.SDK.Controls.ObjectCardView"
+                    mc:Ignorable="d">
+
+    <DataTemplate DataType="{x:Type objectCardView:OrgUnitItem}">
+        <Border x:Name="executorItemLayoutRoot" Margin="0,3,3,0" Padding="6,4"
+                        Background="{StaticResource ControlNormalBackgroundBrush}"
+                        Focusable="True">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Title}" Margin="0,0,2,0"
+                                   Foreground="{StaticResource NormalForeground}"/>
+                <Button x:Name="removeExecutorButton" 
+                        Content="{StaticResource SmallCloseIcon}"
+                        Command="{Binding OrgUnitsListManager.RemoveOrgUnitItemCommand}"
+                        CommandParameter="{Binding}"
+                        Style="{DynamicResource {theme:StyleKey ImageButtonStyle}}"
+                        Height="{Binding ActualHeight, ElementName=selectExecutorsButton}"
+                        Background="Transparent"
+                        VerticalAlignment="Center"
+                        Width="18"/>
+            </StackPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsReadonly}" Value="True">
+                <Setter TargetName="removeExecutorButton" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type objectCardView:NewOrgUnitItem}">
+        <TextBlock x:Name="showExecutosListItemLayoutRoot" Margin="0,7,0,0">
+                    <Hyperlink x:Name="showExecutorsLink"
+                               Command="{Binding OrgUnitsListManager.ShowOrgUnitItemsListCommand}"
+                               ToolTip="Add executor">
+                        <TextBlock x:Name="captionTextBlock" Text="change"/>
+                    </Hyperlink>
+                </TextBlock>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Items.Count, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Value="1">
+                <Setter TargetName="captionTextBlock" Property="Text" Value="select"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

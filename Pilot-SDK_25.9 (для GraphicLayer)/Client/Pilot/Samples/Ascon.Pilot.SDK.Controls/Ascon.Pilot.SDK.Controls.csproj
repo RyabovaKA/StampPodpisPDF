@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1BFB0E3B-E4BD-4B7D-B509-C2F8A1152757}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Ascon.Pilot.SDK.Controls</RootNamespace>
+    <AssemblyName>Ascon.Pilot.SDK.Controls</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <RuntimeIdentifier>win</RuntimeIdentifier>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <PackageReference Include="Ascon.Pilot.SDK" Version="25.9.0" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="3.6.0" />
+    <PackageReference Include="SharpVectors" Version="1.8.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Ascon.Pilot.SDK.AccessRightsSample\Properties\GlobalAssemblyInfo.cs">
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="Commands\DelegateCommand.cs" />
+    <Compile Include="Commands\DelegateCommandBase.cs" />
+    <Compile Include="Commands\IActiveAware.cs" />
+    <Compile Include="Commands\IRaiseCanExecuteChanged.cs" />
+    <Compile Include="Commands\WeakEventHandlerManager.Desktop.cs" />
+    <Compile Include="Converters\ByteImageConverter.cs" />
+    <Compile Include="Converters\SvgConverterHelper.cs" />
+    <Compile Include="Formatters.cs" />
+    <Compile Include="ObjectCardView\Behaviours.cs" />
+    <Compile Include="ObjectCardView\CardControlViewModel.cs" />
+    <Compile Include="ObjectCardView\CardEditorTemplateSelector.xaml.cs">
+      <DependentUpon>CardEditorTemplateSelector.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectCardView\Converters.cs" />
+    <Compile Include="ObjectCardView\DValue.cs" />
+    <Compile Include="ObjectCardView\ElementBook\ElementBookUtils.cs" />
+    <Compile Include="ObjectCardView\IObjectCardAutoComplete.cs" />
+    <Compile Include="ObjectCardView\NumeratorConfigurationConverter.cs" />
+    <Compile Include="ObjectCardView\NumeratorValueConverter.cs" />
+    <Compile Include="ObjectCardView\NumeratorEditPresenter.xaml.cs">
+      <DependentUpon>NumeratorEditPresenter.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectCardView\NumeratorInfoWrapper.cs" />
+    <Compile Include="ObjectCardView\ObjectCardView.xaml.cs">
+      <DependentUpon>ObjectCardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectCardView\ObjectCardViewModel.cs" />
+    <Compile Include="ObjectCardView\OrgUnits\Controls\IOrgUnitsListManager.cs" />
+    <Compile Include="ObjectCardView\OrgUnits\Controls\OrgUnitCardControlViewModel.cs" />
+    <Compile Include="ObjectCardView\OrgUnits\Controls\StageLayoutRootGrid.cs" />
+    <Compile Include="ObjectCardView\OrgUnits\Items\OrgUnitItemBase.cs" />
+    <Compile Include="ObjectCardView\OrgUnits\Items\OrgUnitItemInfo.cs" />
+    <Compile Include="ObjectCardView\ReferenceBook\ListViewTypeFilter.cs" />
+    <Compile Include="ObjectCardView\ReferenceBook\ReferenceBookComboBoxBehavior.cs" />
+    <Compile Include="ObjectCardView\ReferenceBook\ReferenceBookComboBoxEnumBehavior.cs" />
+    <Compile Include="ObjectCardView\ReferenceBook\ReferenceBookComboBoxOrgUnitBehavior.cs" />
+    <Compile Include="ObjectCardView\ReferenceBook\ReferenceBookComboBoxTypeBehavior.cs" />
+    <Compile Include="ObjectCardView\ReferenceBook\ReferenceBookLoader.cs" />
+    <Compile Include="ObjectCardView\States\StateComboBoxBehavior.cs" />
+    <Compile Include="ObjectCardView\States\StateConfigurationSerializer.cs" />
+    <Compile Include="ObjectCardView\States\StateItem.cs" />
+    <Compile Include="ObjectCardView\States\StateObjectControl.cs" />
+    <Compile Include="ObjectCardView\States\UserStateColorExtensions.cs" />
+    <Compile Include="ObjectCardView\States\UserStateIconConverter.cs" />
+    <Compile Include="ObjectCardView\ValidationRules\DecimalValidationRule.cs" />
+    <Compile Include="ObjectCardView\ValidationRules\DoubleValidationRule.cs" />
+    <Compile Include="ObjectCardView\ValidationRules\PositiveNoneZeroIntegerValidationRule.cs" />
+    <Compile Include="ObjectCardView\ValidationRules\LongOnlyValidationRule.cs" />
+    <Compile Include="ObjectCardView\ValidationRules\PositiveIntegerValidationRule.cs" />
+    <Compile Include="ObjectLoader.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyChangedBase.cs" />
+    <Compile Include="Tools\NaturalComparer.cs" />
+    <Compile Include="Tools\OrganisationUtils.cs" />
+    <Compile Include="Tools\OrgUnitExtensions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="ObjectCardView\CardEditorTemplateSelector.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ObjectCardView\DateTimePicker.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ObjectCardView\NumeratorEditPresenter.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ObjectCardView\ObjectCardView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ObjectCardView\OrgUnits\OrgUnitItemTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

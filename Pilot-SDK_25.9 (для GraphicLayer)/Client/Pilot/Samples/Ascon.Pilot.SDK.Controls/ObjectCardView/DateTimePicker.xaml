@@ -1,0 +1,309 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
+                    xmlns:tools="clr-namespace:Ascon.Pilot.Theme.Tools;assembly=Ascon.Pilot.Theme"
+                    xmlns:theme="clr-namespace:Ascon.Pilot.Theme;assembly=Ascon.Pilot.Theme">
+    
+    <ResourceDictionary.MergedDictionaries>
+        <tools:SharedResourceDictionary Source="/Ascon.Pilot.Theme;component/Themes/SharedResources/SharedResources.xaml"/>
+        <tools:SharedResourceDictionary Source="/Ascon.Pilot.Theme;component/Themes/StandardControls/ComboBox.xaml"/>
+        <tools:SharedResourceDictionary Source="/Ascon.Pilot.Theme;component/Themes/StandardControls/Calendar.xaml"/>
+        <tools:SharedResourceDictionary Source="/Ascon.Pilot.Theme;component/Themes/ButtonEdit.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    
+    <!--Time Picker-->
+    <DataTemplate x:Key="DefaultWatermarkTemplate">
+        <ContentControl Content="{Binding}" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" Focusable="False" Margin="0,0,3,0" />
+    </DataTemplate>
+
+    <Style x:Key="TimeItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource DropDownItemTemplate}">
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True"/>
+                    <Condition Property="IsSelected" Value="False"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource HoverBackground}"/>
+            </MultiTrigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource SelectedBackground}"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True"/>
+                    <Condition Property="IsSelected" Value="True"/>
+                </MultiTrigger.Conditions>
+                <MultiTrigger.Setters>
+                    <Setter Property="Background" Value="{StaticResource SelectedBackgroundHover}"/>
+                </MultiTrigger.Setters>
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="DefaultTimePickerStyle" TargetType="{x:Type toolkit:TimePicker}">
+        <Setter Property="Background" Value="{StaticResource NormalBackground}" />
+        <Setter Property="BorderThickness" Value="{tools:DeviceDependentThickness Thickness=1}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderNormalBrush}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource NormalForeground}"/>
+        <Setter Property="MinHeight" Value="{StaticResource DefaultEditorHeight}"/>
+        <Setter Property="MaxDropDownHeight" Value="108"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="WatermarkTemplate" Value="{StaticResource DefaultWatermarkTemplate}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type toolkit:TimePicker}">
+                    <Grid>
+                        <Border x:Name="root"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <toolkit:ButtonSpinner x:Name="PART_Spinner"
+                                                       IsTabStop="False"
+                                                       Background="{TemplateBinding Background}"
+                                                       HorizontalContentAlignment="Stretch"
+                                                       VerticalContentAlignment="Stretch"
+                                                       ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}"
+                                                       AllowSpin="{TemplateBinding AllowSpin}"
+                                                       ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
+                                                       BorderThickness="0">
+                                    <toolkit:WatermarkTextBox x:Name="PART_TextBox"
+                                                              BorderThickness="0"
+                                                              Background="Transparent"
+                                                              FontFamily="{TemplateBinding FontFamily}"
+                                                              FontSize="{TemplateBinding FontSize}"
+                                                              FontStretch="{TemplateBinding FontStretch}"
+                                                              FontStyle="{TemplateBinding FontStyle}"
+                                                              FontWeight="{TemplateBinding FontWeight}"
+                                                              Foreground="{TemplateBinding Foreground}"
+                                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                              IsUndoEnabled="{Binding IsUndoEnabled, RelativeSource={RelativeSource TemplatedParent}}"
+                                                              MinWidth="20"
+                                                              AcceptsReturn="False"
+                                                              Padding="{TemplateBinding Padding}"
+                                                              TextAlignment="{TemplateBinding TextAlignment}"
+                                                              TextWrapping="NoWrap"
+                                                              Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}"
+                                                              TabIndex="{TemplateBinding TabIndex}"
+                                                              Watermark="{TemplateBinding Watermark}"
+                                                              WatermarkTemplate="{TemplateBinding WatermarkTemplate}" />
+                                </toolkit:ButtonSpinner>
+                                <ToggleButton x:Name="_timePickerToggleButton"
+                                              Grid.Column="1"
+                                              Focusable="False"
+                                              IsChecked="{Binding IsOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Style="{StaticResource ComboBoxToggleButton}"
+                                              IsEnabled="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}, Converter={tools:InverseBooleanConverter}}" />
+                            </Grid>
+                        </Border>
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsOpen}"
+                               AllowsTransparency="True"
+                               StaysOpen="True">
+                            <Border x:Name="dropDownBorder"
+                                    BorderThickness="{tools:DeviceDependentThickness Thickness='1'}"
+                                    MinWidth="{Binding ActualWidth, ElementName=root}"
+                                    MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Background="{StaticResource NormalBackground}"
+                                    BorderBrush="{StaticResource BorderNormalBrush}"
+                                    Effect="{StaticResource PopupShadow}"
+                                    Margin="5,0,5,5">
+                                <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
+                                    <ListBox x:Name="PART_TimeListItems"
+                                             BorderThickness="0"
+                                             DisplayMemberPath="Display"
+                                             ItemContainerStyle="{StaticResource TimeItemStyle}" />
+                                </Grid>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}"
+                                   Value="False" />
+                                <Condition Binding="{Binding AllowTextInput, RelativeSource={RelativeSource Self}}"
+                                   Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="PART_TextBox" Property="IsReadOnly" Value="True"/>
+                        </MultiDataTrigger>
+                        <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" Value="True">
+                            <Setter TargetName="PART_TextBox" Property="IsReadOnly" Value="True"/>
+                        </DataTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource DisabledForeground}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource BorderDisabledBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="BorderBrush" Value="{StaticResource BorderHoverBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--DateTimePicker-->
+
+    <Style x:Key="DateTimePickerDefaultStyle" TargetType="{x:Type toolkit:DateTimePicker}">
+        <Setter Property="Background" Value="{StaticResource NormalBackground}" />
+        <Setter Property="BorderThickness" Value="{tools:DeviceDependentThickness Thickness=1}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderNormalBrush}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource NormalForeground}"/>
+        <Setter Property="MinHeight" Value="{StaticResource DefaultEditorHeight}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TimeWatermarkTemplate" Value="{StaticResource DefaultWatermarkTemplate}" />
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="WatermarkTemplate" Value="{StaticResource DefaultWatermarkTemplate}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="ShowButtonSpinner" Value="False"/>
+        <Setter Property="TimePickerShowButtonSpinner" Value="False"/>
+        <Setter Property="Format" Value="Custom"/>
+        <Setter Property="FormatString" Value="g"/>
+        <Setter Property="MinWidth" Value="130"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type toolkit:DateTimePicker}">
+                    <Grid>
+                        <Border x:Name="root"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <toolkit:ButtonSpinner x:Name="PART_Spinner"
+                                                    IsTabStop="False"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderThickness="0"
+                                                    ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}"
+                                                    HorizontalContentAlignment="Stretch"
+                                                    VerticalContentAlignment="Stretch"
+                                                    AllowSpin="{TemplateBinding AllowSpin}"
+                                                    ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}">
+                                    <toolkit:WatermarkTextBox x:Name="PART_TextBox"
+                                                              AutomationProperties.AutomationId="{Binding Path=(AutomationProperties.AutomationId), RelativeSource={RelativeSource AncestorType={x:Type toolkit:DateTimePicker}}}"
+                                                              BorderThickness="0" 
+                                                               Background="Transparent"
+                                                               FontFamily="{TemplateBinding FontFamily}" 
+                                                               FontSize="{TemplateBinding FontSize}" 
+                                                               FontStretch="{TemplateBinding FontStretch}"
+                                                               FontStyle="{TemplateBinding FontStyle}" 
+                                                               FontWeight="{TemplateBinding FontWeight}" 
+                                                               Foreground="{TemplateBinding Foreground}" 
+                                                               HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                               VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                               IsUndoEnabled="{Binding IsUndoEnabled, RelativeSource={RelativeSource TemplatedParent}}"
+                                                               MinWidth="20"
+                                                               AcceptsReturn="False"
+                                                               Padding="{TemplateBinding Padding}"
+                                                               TextAlignment="{TemplateBinding TextAlignment}"
+                                                               TextWrapping="NoWrap" 
+                                                               Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}"
+                                                               TabIndex="{TemplateBinding TabIndex}"
+                                                               Watermark="{TemplateBinding Watermark}"
+                                                               WatermarkTemplate="{TemplateBinding WatermarkTemplate}" />
+                                </toolkit:ButtonSpinner>
+
+                                <ToggleButton x:Name="_calendarToggleButton"
+                                              Grid.Column="1"
+                                              HorizontalAlignment="Stretch"
+                                              Style="{StaticResource ButtonEditButtonStyle}"
+                                              IsEnabled="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}, Converter={tools:InverseBooleanConverter}}" 
+                                              VerticalContentAlignment="Center"
+                                              VerticalAlignment="Stretch"
+                                              Visibility="Visible">
+                                    <Image Source="{StaticResource CalendarIcon}"
+                                           Width="16" Height="16"
+                                           Stretch="None"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           UseLayoutRounding="True"/>
+                                </ToggleButton>
+                            </Grid>
+                        </Border>
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{Binding ElementName=_calendarToggleButton, Path=IsChecked}"
+                               AllowsTransparency="True"
+                               StaysOpen="False">
+                            <Border x:Name="dropDownBorder"
+                                    BorderThickness="{tools:DeviceDependentThickness Thickness='1'}"
+                                    Background="{StaticResource NormalBackground}"
+                                    BorderBrush="{StaticResource BorderNormalBrush}"
+                                    Effect="{StaticResource PopupShadow}"
+                                    Margin="5,0,5,5">
+                                <StackPanel>
+                                    <Button x:Name="btnClose"
+                                            x:Uid="btnClose"
+                                            Content="{StaticResource SmallCloseIcon}"
+                                            Style="{DynamicResource {theme:StyleKey CloseButtonStyle}}"
+                                            MinHeight="20"
+                                            MinWidth="20"
+                                            HorizontalAlignment="Right">
+                                        <Button.Triggers>
+                                            <EventTrigger RoutedEvent="Button.Click">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="IsChecked" Storyboard.TargetName="_calendarToggleButton">
+                                                            <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False" />
+                                                        </BooleanAnimationUsingKeyFrames>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </Button.Triggers>
+                                    </Button>
+
+                                    <Calendar x:Name="PART_Calendar" BorderThickness="0" Style="{StaticResource DefaultCalendarStyle}"/>
+
+                                    <toolkit:TimePicker x:Name="PART_TimeUpDown"
+                                                        Format="{TemplateBinding TimeFormat}"
+                                                        FormatString="{TemplateBinding TimeFormatString}"
+                                                        Kind="{Binding Kind, RelativeSource={RelativeSource TemplatedParent}}"
+                                                        Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}}"
+                                                        Minimum="{Binding Minimum, RelativeSource={RelativeSource TemplatedParent}}"
+                                                        Maximum="{Binding Maximum, RelativeSource={RelativeSource TemplatedParent}}"
+                                                        ClipValueToMinMax="{Binding ClipValueToMinMax, RelativeSource={RelativeSource TemplatedParent}}"
+                                                        IsUndoEnabled="{Binding IsUndoEnabled, RelativeSource={RelativeSource TemplatedParent}}"
+                                                        AllowSpin="{TemplateBinding TimePickerAllowSpin}"
+                                                        ShowButtonSpinner="{TemplateBinding TimePickerShowButtonSpinner}"
+                                                        Watermark="{TemplateBinding TimeWatermark}"
+                                                        WatermarkTemplate="{TemplateBinding TimeWatermarkTemplate}"
+                                                        Visibility="{TemplateBinding TimePickerVisibility}"
+                                                        Style="{StaticResource DefaultTimePickerStyle}"
+                                                        Margin="8,0,8,8"/>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" Value="False" />
+                                <Condition Binding="{Binding AllowTextInput, RelativeSource={RelativeSource Self}}" Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="IsReadOnly" Value="True" TargetName="PART_TextBox"/>
+                        </MultiDataTrigger>
+                        <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" Value="True">
+                            <Setter Property="IsReadOnly" Value="True" TargetName="PART_TextBox" />
+                        </DataTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
