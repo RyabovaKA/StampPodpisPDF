@@ -1,0 +1,1 @@
+# GraphicLayer_Stamp Podpis
